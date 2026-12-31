@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# YOLO weights and outputs
+*.pt
+runs/
+
+# Videos (keep repo small; put demo GIFs/images in docs/ on purpose)
+*.mp4
+*.mov
+*.avi
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
