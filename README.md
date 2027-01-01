@@ -2,15 +2,15 @@
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![YOLO11-pose](https://img.shields.io/badge/Ultralytics-YOLO11--pose-purple) ![OpenCV](https://img.shields.io/badge/OpenCV-4.x-green) ![tests](https://github.com/jcczs5/bouldering-pose-tracker/actions/workflows/test.yml/badge.svg) ![License](https://img.shields.io/badge/License-AGPL--3.0-lightgrey)
 
-Film yourself on a boulder problem, run one command, and get back:
+A Python tool that analyzes a bouldering video. Given one clip, it produces:
 
-- 🦴 **Your skeleton in neon:** 17-joint pose tracking with a glow effect
-- ✋ **Hand and foot trails** that show how each limb moved
-- 🔢 **Automatic move detection:** every hold you grab is marked and numbered in order
-- 🌈 **Body-centre path:** a colour-coded line of where your hips went over time
-- 💪 **Straight-arm meter:** live elbow angles. Straight arms save energy, bent arms burn out.
-- 📊 **Live stats panel:** timer, moves, foot placements, height gained, height profile
-- 🗺️ **Beta map:** one image of the whole climb, with *you removed from the wall* and every hold in sequence
+- **Pose overlay:** the climber's skeleton (17 joints) drawn on every frame
+- **Limb trails:** the recent path of each hand and foot
+- **Move detection:** each new hand or foot hold is marked, and hand moves are numbered in order
+- **Body path:** an estimate of the body's centre over time
+- **Elbow angles:** live angles for both arms, and the share of time the arms are straight
+- **Stats panel:** time, moves, foot placements, and estimated height gained
+- **Beta map:** a single image of the wall, without the climber, showing the path and every detected hold
 
 <!-- DEMO: record a climb, run the analyzer, turn a few seconds of climb_overlay.mp4 into a GIF
      (e.g. ezgif.com), save it as docs/demo.gif, then replace this comment with:
@@ -40,7 +40,7 @@ The pose model (`yolo11n-pose.pt`, 6 MB) downloads automatically on the first ru
 | File | What it is |
 |---|---|
 | `climb_overlay.mp4` | the video with skeleton, trails, holds and stats panel |
-| `beta_map.png` | the whole climb in one image (great as a thumbnail) |
+| `beta_map.png` | the whole climb in one image |
 | `contacts.csv` | every hold contact: time, limb, move number, position |
 | `stats.json` | summary stats |
 
